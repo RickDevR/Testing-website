@@ -102,7 +102,7 @@ body {
 /* Card */
 .card {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   background: linear-gradient(
       135deg,
       rgba(148, 163, 184, 0.12),
@@ -310,7 +310,8 @@ body {
   color: var(--text-muted);
 }
 
-.field-group input {
+.field-group input,
+.field-group textarea {
   border-radius: 12px;
   border: 1px solid var(--border-subtle);
   padding: 10px 12px;
@@ -320,13 +321,16 @@ body {
   font-size: 0.9rem;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
     background var(--transition-fast), transform 0.12s ease-out;
+  resize: vertical;
 }
 
-.field-group input::placeholder {
+.field-group input::placeholder,
+.field-group textarea::placeholder {
   color: rgba(148, 163, 184, 0.7);
 }
 
-.field-group input:focus {
+.field-group input:focus,
+.field-group textarea:focus {
   border-color: rgba(129, 140, 248, 0.9);
   box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.6);
   background: rgba(15, 23, 42, 0.98);

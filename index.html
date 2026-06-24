@@ -38,10 +38,10 @@
         <button class="btn-primary" id="to-step-2">Continue</button>
       </section>
 
-      <!-- Step 2: Names -->
+      <!-- Step 2: Names + pre-notes -->
       <section class="step" data-step="2">
         <h2 class="step-title">Who’s involved?</h2>
-        <p class="step-text">We’ll use your names to personalize the questions.</p>
+        <p class="step-text">We’ll use your names and notes to personalize the questions.</p>
 
         <div class="field-group">
           <label>Your name</label>
@@ -51,6 +51,11 @@
         <div class="field-group">
           <label>Their name</label>
           <input type="text" id="theirName" placeholder="Type their name..." />
+        </div>
+
+        <div class="field-group">
+          <label>What do you think about them? (optional)</label>
+          <textarea id="preNotes" rows="3" placeholder="Write anything you feel or think about them..."></textarea>
         </div>
 
         <div class="step-actions">
@@ -81,13 +86,18 @@
         </div>
       </section>
 
-      <!-- Step 4: Result -->
+      <!-- Step 4: Result + post-notes -->
       <section class="step" data-step="4">
         <h2 class="step-title" id="resultTitle">Here’s the vibe.</h2>
         <p class="result-score" id="resultScore">0%</p>
         <p class="step-text" id="resultText">
           Calculating the truth between you two...
         </p>
+
+        <div class="field-group">
+          <label>Anything you want to add or tell them? (optional)</label>
+          <textarea id="postNotes" rows="3" placeholder="Extra thoughts, feelings, or things you’d say to them..."></textarea>
+        </div>
 
         <div class="result-actions">
           <button class="btn-secondary" id="shareResult">Share result</button>
