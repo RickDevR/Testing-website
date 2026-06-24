@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>VibeCheck - Connection Tester</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <h1 class="logo">VibeCheck<span>.</span></h1>
+      <p class="subtitle">A modern way to read the connection between you and someone else.</p>
+    </header>
+
+    <main class="card" id="card">
+      <!-- Step 1: Type selection -->
+      <section class="step step-active" data-step="1">
+        <h2 class="step-title">What are you checking?</h2>
+        <p class="step-text">Pick the type of connection you want to analyze.</p>
+
+        <div class="pill-group">
+          <button class="pill-btn pill-selected" data-mode="crush">Crush likes me</button>
+          <button class="pill-btn" data-mode="friend">Friend likes me</button>
+          <button class="pill-btn" data-mode="trust">Trust level</button>
+        </div>
+
+        <div class="toggle-row">
+          <label class="toggle">
+            <input type="checkbox" id="soundToggle" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Sound effects</span>
+          </label>
+        </div>
+
+        <button class="btn-primary" id="to-step-2">Continue</button>
+      </section>
+
+      <!-- Step 2: Names -->
+      <section class="step" data-step="2">
+        <h2 class="step-title">Who’s involved?</h2>
+        <p class="step-text">We’ll use your names to personalize the questions.</p>
+
+        <div class="field-group">
+          <label>Your name</label>
+          <input type="text" id="yourName" placeholder="Type your name..." />
+        </div>
+
+        <div class="field-group">
+          <label>Their name</label>
+          <input type="text" id="theirName" placeholder="Type their name..." />
+        </div>
+
+        <div class="step-actions">
+          <button class="btn-ghost" data-back="1">Back</button>
+          <button class="btn-primary" id="to-step-3">Continue</button>
+        </div>
+      </section>
+
+      <!-- Step 3: Questions -->
+      <section class="step" data-step="3">
+        <h2 class="step-title" id="questionTitle">Question</h2>
+        <p class="question-text-big" id="questionText">Question text goes here.</p>
+
+        <div class="options-group" id="optionsGroup">
+          <!-- Options injected by JS -->
+        </div>
+
+        <div class="progress-row">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-label" id="progressLabel">1 / 1</span>
+        </div>
+
+        <div class="step-actions">
+          <button class="btn-ghost" data-back="2">Back</button>
+          <button class="btn-primary" id="nextQuestion" disabled>Next</button>
+        </div>
+      </section>
+
+      <!-- Step 4: Result -->
+      <section class="step" data-step="4">
+        <h2 class="step-title" id="resultTitle">Here’s the vibe.</h2>
+        <p class="result-score" id="resultScore">0%</p>
+        <p class="step-text" id="resultText">
+          Calculating the truth between you two...
+        </p>
+
+        <div class="result-actions">
+          <button class="btn-secondary" id="shareResult">Share result</button>
+          <button class="btn-ghost" id="restart">Start over</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Made with a tiny bit of chaos and a lot of curiosity.</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
