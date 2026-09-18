@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>VibeCheck - Connection Tester</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeCheck - Advanced Connection Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="bg-gradient"></div>
+<body data-device="desktop" data-mode="crush">
+  <div class="bg-gradient" id="bgGradient"></div>
 
   <div class="app-shell">
     <header class="app-header">
       <h1 class="logo">VibeCheck<span>.</span></h1>
-      <p class="subtitle">A modern way to read the connection between you and someone else.</p>
+      <p class="subtitle">Advanced relationship intelligence & connection testing.</p>
     </header>
 
     <main class="card" id="card">
@@ -27,12 +27,13 @@
           <button class="pill-btn" data-mode="trust">Trust level</button>
         </div>
 
-        <div class="toggle-row">
+        <div class="settings-row">
           <label class="toggle">
             <input type="checkbox" id="soundToggle" checked />
             <span class="toggle-slider"></span>
-            <span class="toggle-label">Sound effects</span>
+            <span class="toggle-label">HD Sound FX</span>
           </label>
+          <button class="btn-text" id="openHistory">View History (<span id="historyCount">0</span>)</button>
         </div>
 
         <button class="btn-primary" id="to-step-2">Continue</button>
@@ -45,17 +46,17 @@
 
         <div class="field-group">
           <label>Your name</label>
-          <input type="text" id="yourName" placeholder="Type your name..." />
+          <input type="text" id="yourName" placeholder="Type your name..." autocomplete="off" />
         </div>
 
         <div class="field-group">
           <label>Their name</label>
-          <input type="text" id="theirName" placeholder="Type their name..." />
+          <input type="text" id="theirName" placeholder="Type their name..." autocomplete="off" />
         </div>
 
         <div class="field-group">
           <label>What do you think about them? (optional)</label>
-          <textarea id="preNotes" rows="3" placeholder="Write anything you feel or think about them..."></textarea>
+          <textarea id="preNotes" rows="2" placeholder="Write anything you feel or think about them..."></textarea>
         </div>
 
         <div class="step-actions">
@@ -86,30 +87,71 @@
         </div>
       </section>
 
-      <!-- Step 4: Result + post-notes -->
+      <!-- Step 4: Result + post-notes & analytics -->
       <section class="step" data-step="4">
         <h2 class="step-title" id="resultTitle">Here’s the vibe.</h2>
-        <p class="result-score" id="resultScore">0%</p>
-        <p class="step-text" id="resultText">
-          Calculating the truth between you two...
-        </p>
+        <div class="score-container">
+          <p class="result-score" id="resultScore">0%</p>
+          <span class="score-badge" id="scoreBadge">Analyzing...</span>
+        </div>
+
+        <p class="step-text" id="resultText">Calculating the truth between you two...</p>
+
+        <!-- Category Breakdown -->
+        <div class="breakdown-box" id="breakdownBox">
+          <div class="breakdown-item">
+            <span>Communication & Engagement</span>
+            <div class="mini-bar"><div class="mini-fill" id="commFill"></div></div>
+          </div>
+          <div class="breakdown-item">
+            <span>Reliability & Consistency</span>
+            <div class="mini-bar"><div class="mini-fill" id="relFill"></div></div>
+          </div>
+          <div class="breakdown-item">
+            <span>Boundaries & Safety</span>
+            <div class="mini-bar"><div class="mini-fill" id="boundFill"></div></div>
+          </div>
+        </div>
+
+        <!-- Advice Section -->
+        <div class="advice-card" id="adviceCard">
+          <strong>💡 Actionable Insight & Advice:</strong>
+          <p id="adviceText">Loading advice...</p>
+        </div>
 
         <div class="field-group">
           <label>Anything you want to add or tell them? (optional)</label>
-          <textarea id="postNotes" rows="3" placeholder="Extra thoughts, feelings, or things you’d say to them..."></textarea>
+          <textarea id="postNotes" rows="2" placeholder="Extra thoughts or feelings..."></textarea>
         </div>
 
         <div class="result-actions">
-          <button class="btn-secondary" id="shareResult">Share result</button>
-          <button class="btn-ghost" id="restart">Start over</button>
+          <button class="btn-secondary" id="shareResult">Share Result</button>
+          <button class="btn-secondary" id="downloadCard">Save Image</button>
+          <button class="btn-ghost" id="restart">Start Over</button>
         </div>
       </section>
     </main>
 
+    <!-- History Modal -->
+    <div class="modal" id="historyModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Past Vibe Checks</h3>
+          <button class="btn-close" id="closeModal">&times;</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <!-- Populated dynamically -->
+        </div>
+        <button class="btn-ghost danger" id="clearHistory">Clear History</button>
+      </div>
+    </div>
+
     <footer class="app-footer">
-      <span>Made with a tiny bit of chaos and a lot of curiosity.</span>
+      <span>Optimized for <span id="deviceIndicator">Device</span> • Fully Animated & Interactive</span>
     </footer>
   </div>
+
+  <canvas id="exportCanvas" width="800" height="1000" style="display:none;"></canvas>
 
   <script src="script.js"></script>
 </body>
